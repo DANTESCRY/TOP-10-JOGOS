@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Jogos - Ranking Pessoal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <h1>Meu Top 10 Jogos</h1>
+        <p>Os melhores títulos divididos por categoria e estilo de jogo</p>
+        
+        <nav class="menu-categorias">
+            <a href="#mundo-aberto">Mundo Aberto &amp; História</a>
+            <a href="#acao">Ação &amp; Combate</a>
+            <a href="#simulacao">Simulação &amp; Esportes</a>
+            <a href="#competitivo">Competitivo</a>
+        </nav>
+
+        <!-- Barra de Busca e Botão de Adicionar -->
+        <div class="barra-acoes">
+            <div class="busca-wrapper">
+                <input
+                    type="search"
+                    id="campo-busca"
+                    placeholder="Buscar jogo, categoria ou descrição..."
+                    aria-label="Buscar jogo"
+                    autocomplete="off"
+                >
+                <div id="resultados-busca" class="resultados-busca oculto"></div>
+            </div>
+            <button type="button" id="btn-toggle-form" class="btn-primario">+ Adicionar Jogo</button>
+        </div>
+
+        <!-- Formulário para Adicionar Novo Item -->
+        <form id="form-novo-jogo" class="form-jogo oculto">
+            <div class="form-grid">
+                <input type="text" id="novo-titulo" placeholder="Nome do jogo (ex: Elden Ring)" required>
+
+                <select id="nova-categoria" required>
+                    <option value="mundo-aberto" data-tag="Mundo Aberto / RPG">Mundo Aberto &amp; História</option>
+                    <option value="acao" data-tag="Ação / Combate">Ação &amp; Combate</option>
+                    <option value="simulacao" data-tag="Simulação / Esportes">Simulação &amp; Esportes</option>
+                    <option value="competitivo" data-tag="Multiplayer / Competitivo">Multiplayer &amp; Competitivo</option>
+                </select>
+
+                <input type="text" id="novo-rank" placeholder="Posição (ex: #11 ou Novo)" value="Novo">
+                <input type="text" id="nova-nota" placeholder="Nota (ex: 9.5 / 10)" value="Nota: 9.0 / 10">
+                <input type="url" id="nova-imagem" placeholder="URL da imagem (opcional)">
+                <input type="text" id="nova-descricao" placeholder="Descrição curta do jogo" required>
+            </div>
+            <div class="form-acoes">
+                <button type="submit" class="btn-salvar">Salvar Jogo</button>
+                <button type="button" id="btn-cancelar-form" class="btn-secundario">Cancelar</button>
+            </div>
+        </form>
+    </header>
+
+    <main class="container">
+
+        <!-- CATEGORIA 1: MUNDO ABERTO & HISTÓRIA -->
+        <section id="mundo-aberto" class="categoria-secao">
+            <h2>Mundo Aberto &amp; História</h2>
+            <div class="grade-produtos">
+                
+                <!-- Top 1 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank ouro">#1</span>
+                        <img src="https://ovicio.com.br/wp-content/uploads/red-dead-redemption-2-1525270960324_v2_1280x720.jpg">
+                    </div>
+                    <span class="tag">Mundo Aberto / Faroeste</span>
+                    <h3>Red Dead Redemption 2</h3>
+                    <p class="descricao">Narrativa cinematográfica, mundo vivo e detalhado com a jornada inesquecível de Arthur Morgan.</p>
+                    <p class="nota">Nota: 10 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 2 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank prata">#2</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgnZDCee_BpRxz5i088duX9BYQs9c9s2tN4e_rDHPMquCgTbwXHVWpWB8&s=10">
+                    </div>
+                    <span class="tag">Aventura / Samurai</span>
+                    <h3>Ghost of Tsushima</h3>
+                    <p class="descricao">Direção de arte impecável no Japão feudal, exploração guiada pelo vento e combate de espada fluido.</p>
+                    <p class="nota">Nota: 9.8 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 3 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank bronze">#3</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrHwVufQYHMAJOEh0LWvCWZgCBBcLtpNropHAAj3mrhIXm03htH-tGcLk&s=10">
+                    </div>
+                    <span class="tag">RPG / Sci-Fi</span>
+                    <h3>Cyberpunk 2077</h3>
+                    <p class="descricao">Imersão futurista em Night City com builds variadas, implantes cibernéticos e história intensa.</p>
+                    <p class="nota">Nota: 9.5 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIA 2: AÇÃO & COMBATE -->
+        <section id="acao" class="categoria-secao">
+            <h2>Ação &amp; Combate</h2>
+            <div class="grade-produtos">
+
+                <!-- Top 4 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#4</span>
+                        <img src="https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg?w=440">
+                    </div>
+                    <span class="tag">Ação / Super-Herói</span>
+                    <h3>Marvel's Spider-Man Remastered</h3>
+                    <p class="descricao">Mobilidade incrível balançando por Nova York, combate acrobático e trilha sonora marcante.</p>
+                    <p class="nota">Nota: 9.4 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 5 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#5</span>
+                        <img src="https://thumb.wikimedia.org/wikipedia/pt/thumb/8/82/God_of_War_2018_capa.png/250px-God_of_War_2018_capa.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Capa God of War">
+                    </div>
+                    <span class="tag">Ação / Mitologia</span>
+                    <h3>God of War</h3>
+                    <p class="descricao">Combate visceral com o Machado Leviatã e uma jornada emocionante entre pai e filho.</p>
+                    <p class="nota">Nota: 9.3 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 6 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#6</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgx3NmtE707DdXLKqFpkqkk1He7pQLBzAzqZpYrRV7LtSOa2gxSls4UCk&s=10">
+                    </div>
+                    <span class="tag">RPG de Ação</span>
+                    <h3>The Witcher 3: Wild Hunt</h3>
+                    <p class="descricao">Caçada de monstros, escolhas morais com consequências reais e missões secundárias memoráveis.</p>
+                    <p class="nota">Nota: 9.2 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIA 3: SIMULAÇÃO & ESPORTES -->
+        <section id="simulacao" class="categoria-secao">
+            <h2>Simulação &amp; Esportes</h2>
+            <div class="grade-produtos">
+
+                <!-- Top 7 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#7</span>
+                        <img src="https://assets.nuuvem.com/image/upload/v1/products/557dbb5f69702d0a9c348f00/sharing_images/irt6nyqtcgvsg7omssps.jpg">
+                    </div>
+                    <span class="tag">Simulação / Estrada</span>
+                    <h3>Euro Truck Simulator 2</h3>
+                    <p class="descricao">Gerenciamento de frota, viagens relaxantes pela Europa e personalização completa de caminhões.</p>
+                    <p class="nota">Nota: 9.0 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 8 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#8</span>
+                        <img src="https://i0.wp.com/www.portaldonerd.com.br/wp-content/uploads/2020/07/EFOOTBALL-PES-202.jpg">
+                    </div>
+                    <span class="tag">Esportes / Futebol</span>
+                    <h3>eFootball PES 2021</h3>
+                    <p class="descricao">Física realista da bola, jogabilidade cadenciada e partidas clássicas na Master Liga.</p>
+                    <p class="nota">Nota: 8.9 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIA 4: COMPETITIVO -->
+        <section id="competitivo" class="categoria-secao">
+            <h2>Multiplayer &amp; Competitivo</h2>
+            <div class="grade-produtos">
+
+                <!-- Top 9 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#9</span>
+                        <img src="https://s2-techtudo.glbimg.com/dEqbVyteTj1BdKeHrA-AGIBMYk4=/0x0:696x390/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2020/Q/V/38SaJxRn2orA0OmhlUoQ/valorant-riot-games.jpg" alt="Capa Valorant">
+                    </div>
+                    <span class="tag">FPS Tático</span>
+                    <h3>Valorant</h3>
+                    <p class="descricao">Tiroteio preciso aliado a habilidades únicas de cada agente e partidas competitivas intensas.</p>
+                    <p class="nota">Nota: 8.8 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+                <!-- Top 10 -->
+                <article class="card">
+                    <div class="capa-wrapper">
+                        <span class="rank">#10</span>
+                        <img src="https://midia26.b-cdn.net/2022/01/GTA-5-PlayStation-5-Rockstar-Games-Sony-2021.jpg?width=1200&format=webp&quality=72">
+                    </div>
+                    <span class="tag">Ação / Sandbox</span>
+                    <h3>Grand Theft Auto V</h3>
+                    <p class="descricao">Liberdade total em Los Santos com golpes cooperativos, corridas e modo história icônico.</p>
+                    <p class="nota">Nota: 8.7 / 10</p>
+                    <button type="button" class="btn-remover" title="Remover jogo">Remover</button>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Atividade de HTML5 e CSS3 - Catálogo Top 10 Jogos</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
