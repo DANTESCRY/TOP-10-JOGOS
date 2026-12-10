@@ -37,7 +37,10 @@
         <!-- Formulário para Adicionar Novo Item -->
         <form id="form-novo-jogo" class="form-jogo oculto">
             <div class="form-grid">
-                <input type="text" id="novo-titulo" placeholder="Nome do jogo (ex: Elden Ring)" required>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="novo-titulo" placeholder="Nome do jogo (ex: Elden Ring)" required style="flex: 1;">
+                    <button type="button" id="btn-buscar-api" class="btn-secundario">Buscar na API</button>
+                </div>
 
                 <select id="nova-categoria" required>
                     <option value="mundo-aberto" data-tag="Mundo Aberto / RPG">Mundo Aberto &amp; História</option>
@@ -51,6 +54,7 @@
                 <input type="url" id="nova-imagem" placeholder="URL da imagem (opcional)">
                 <input type="text" id="nova-descricao" placeholder="Descrição curta do jogo" required>
             </div>
+            <p id="status-api" style="font-size: 0.9rem; margin-top: 8px;"></p>
             <div class="form-acoes">
                 <button type="submit" class="btn-salvar">Salvar Jogo</button>
                 <button type="button" id="btn-cancelar-form" class="btn-secundario">Cancelar</button>
@@ -69,7 +73,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank ouro">#1</span>
-                        <img src="https://ovicio.com.br/wp-content/uploads/red-dead-redemption-2-1525270960324_v2_1280x720.jpg">
+                        <img src="https://ovicio.com.br/wp-content/uploads/red-dead-redemption-2-1525270960324_v2_1280x720.jpg" alt="Capa Red Dead Redemption 2">
                     </div>
                     <span class="tag">Mundo Aberto / Faroeste</span>
                     <h3>Red Dead Redemption 2</h3>
@@ -82,7 +86,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank prata">#2</span>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgnZDCee_BpRxz5i088duX9BYQs9c9s2tN4e_rDHPMquCgTbwXHVWpWB8&s=10">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgnZDCee_BpRxz5i088duX9BYQs9c9s2tN4e_rDHPMquCgTbwXHVWpWB8&s=10" alt="Capa Ghost of Tsushima">
                     </div>
                     <span class="tag">Aventura / Samurai</span>
                     <h3>Ghost of Tsushima</h3>
@@ -95,7 +99,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank bronze">#3</span>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrHwVufQYHMAJOEh0LWvCWZgCBBcLtpNropHAAj3mrhIXm03htH-tGcLk&s=10">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrHwVufQYHMAJOEh0LWvCWZgCBBcLtpNropHAAj3mrhIXm03htH-tGcLk&s=10" alt="Capa Cyberpunk 2077">
                     </div>
                     <span class="tag">RPG / Sci-Fi</span>
                     <h3>Cyberpunk 2077</h3>
@@ -116,7 +120,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank">#4</span>
-                        <img src="https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg?w=440">
+                        <img src="https://image.api.playstation.com/vulcan/img/rnd/202011/0714/cKD24Gt2wgE2FeMf5HfqONeV.jpg?w=440" alt="Capa Marvel's Spider-Man Remastered">
                     </div>
                     <span class="tag">Ação / Super-Herói</span>
                     <h3>Marvel's Spider-Man Remastered</h3>
@@ -142,7 +146,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank">#6</span>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgx3NmtE707DdXLKqFpkqkk1He7pQLBzAzqZpYrRV7LtSOa2gxSls4UCk&s=10">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgx3NmtE707DdXLKqFpkqkk1He7pQLBzAzqZpYrRV7LtSOa2gxSls4UCk&s=10" alt="Capa The Witcher 3: Wild Hunt">
                     </div>
                     <span class="tag">RPG de Ação</span>
                     <h3>The Witcher 3: Wild Hunt</h3>
@@ -163,7 +167,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank">#7</span>
-                        <img src="https://assets.nuuvem.com/image/upload/v1/products/557dbb5f69702d0a9c348f00/sharing_images/irt6nyqtcgvsg7omssps.jpg">
+                        <img src="https://assets.nuuvem.com/image/upload/v1/products/557dbb5f69702d0a9c348f00/sharing_images/irt6nyqtcgvsg7omssps.jpg" alt="Capa Euro Truck Simulator 2">
                     </div>
                     <span class="tag">Simulação / Estrada</span>
                     <h3>Euro Truck Simulator 2</h3>
@@ -176,7 +180,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank">#8</span>
-                        <img src="https://i0.wp.com/www.portaldonerd.com.br/wp-content/uploads/2020/07/EFOOTBALL-PES-202.jpg">
+                        <img src="https://i0.wp.com/www.portaldonerd.com.br/wp-content/uploads/2020/07/EFOOTBALL-PES-202.jpg" alt="Capa eFootball PES 2021">
                     </div>
                     <span class="tag">Esportes / Futebol</span>
                     <h3>eFootball PES 2021</h3>
@@ -210,7 +214,7 @@
                 <article class="card">
                     <div class="capa-wrapper">
                         <span class="rank">#10</span>
-                        <img src="https://midia26.b-cdn.net/2022/01/GTA-5-PlayStation-5-Rockstar-Games-Sony-2021.jpg?width=1200&format=webp&quality=72">
+                        <img src="https://midia26.b-cdn.net/2022/01/GTA-5-PlayStation-5-Rockstar-Games-Sony-2021.jpg?width=1200&format=webp&quality=72" alt="Capa Grand Theft Auto V">
                     </div>
                     <span class="tag">Ação / Sandbox</span>
                     <h3>Grand Theft Auto V</h3>
