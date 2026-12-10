@@ -4,6 +4,8 @@
     const resultadosBusca = document.getElementById("resultados-busca");
     const btnToggleForm = document.getElementById("btn-toggle-form");
     const btnCancelarForm = document.getElementById("btn-cancelar-form");
+    const btnBuscarApi = document.getElementById("btn-buscar-api");
+    const statusApi = document.getElementById("status-api");
     const formNovoJogo = document.getElementById("form-novo-jogo");
     const mainContainer = document.querySelector("main.container");
 
@@ -118,6 +120,46 @@
       mostrarSugestoes(termo);
     }
 
+    // Busca simples na CheapShark API (sem chave)
+    async function buscarJogoNaAPI() {
+      const inputTitulo = document.getElementById("novo-titulo");
+      const inputImagem = document.getElementById("nova-imagem");
+      const inputDescricao = document.getElementById("nova-descricao");
+
+      const nomeJogo = inputTitulo?.value.trim();
+      if (!nomeJogo) {
+        if (statusApi) statusApi.textContent = "Digite o nome de um jogo primeiro.";
+        inputTitulo?.focus();
+        return;
+      }
+
+      if (statusApi) statusApi.textContent = "Buscando...";
+
+      try {
+        const res = await fetch(
+          `https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(nomeJogo)}&limit=1`
+        );
+        const lista = await res.json();
+        const jogo = lista[0];
+
+        if (!jogo) {
+          if (statusApi) statusApi.textContent = "Jogo não encontrado.";
+          return;
+        }
+
+        inputTitulo.value = jogo.external || nomeJogo;
+        if (jogo.thumb && inputImagem) inputImagem.value = jogo.thumb;
+        if (inputDescricao && !inputDescricao.value.trim()) {
+          inputDescricao.value = `Menor preço visto: $${jogo.cheapest}`;
+        }
+        if (statusApi) statusApi.textContent = `Encontrado: ${jogo.external}. Agora clique em Salvar Jogo!`;
+      } catch {
+        if (statusApi) statusApi.textContent = "Erro ao buscar jogo.";
+      }
+    }
+
+    btnBuscarApi?.addEventListener("click", buscarJogoNaAPI);
+
     if (campoBusca) {
       campoBusca.addEventListener("input", filtrar);
       campoBusca.addEventListener("keyup", filtrar);
@@ -142,6 +184,7 @@
     if (btnCancelarForm && formNovoJogo) {
       btnCancelarForm.addEventListener("click", () => {
         formNovoJogo.reset();
+        if (statusApi) statusApi.textContent = "";
         formNovoJogo.classList.add("oculto");
       });
     }
@@ -185,6 +228,7 @@
 
         grade.appendChild(article);
         formNovoJogo.reset();
+        if (statusApi) statusApi.textContent = "";
         formNovoJogo.classList.add("oculto");
         filtrar();
       });
